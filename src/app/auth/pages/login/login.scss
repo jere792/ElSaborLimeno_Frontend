@@ -1,0 +1,414 @@
+// Importar variables globales
+$primary-cream: #F5E6D3;
+$primary-white: #FFFFFF;
+$primary-black: #2C2416;
+$primary-green: #6B8E23;
+$primary-green-light: #A8CD89;
+$primary-orange: #D97438;
+$primary-turquoise: #4A90A4;
+
+$brown: #8B6F47;
+$brown-dark: #6B5439;
+$gold: #F4C430;
+$turquoise-light: #7CB3C8;
+
+$text-primary: #2C2416;
+$border-color: #E0D5C7;
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: $primary-white;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+
+  // Patrón de fondo sutil
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(135deg, $primary-cream 0%, #FAF6F0 100%);
+    opacity: 0.6;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle at bottom right, rgba(107, 142, 35, 0.05) 0%, transparent 70%);
+  }
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+}
+
+// Logo Brand
+.logo-brand {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.6s ease-out;
+
+  .logo-circle {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1.5rem;
+    background: $primary-white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(44, 36, 22, 0.15);
+    border: 4px solid $primary-green;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border: 2px solid $primary-green-light;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    i {
+      font-size: 2.8rem;
+      color: $primary-orange;
+    }
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $primary-black;
+    margin: 0 0 0.5rem;
+    font-family: 'Georgia', serif;
+    letter-spacing: -0.5px;
+  }
+
+  .tagline {
+    color: $brown;
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+// Login Card - 👈 MÁS OPACO Y CON MEJOR CONTRASTE
+.login-card {
+  box-shadow: 0 20px 60px rgba(44, 36, 22, 0.18);
+  border-radius: 24px;
+  overflow: hidden;
+  background: $primary-white; // Blanco puro
+  animation: fadeInUp 0.6s ease-out;
+  border: 1px solid rgba(224, 213, 199, 0.5);
+
+  ::ng-deep .p-card-content {
+    padding: 2.5rem 2rem;
+    background: $primary-white; // Asegurar fondo blanco
+  }
+}
+
+.card-title {
+  text-align: center;
+  color: $primary-black;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 2rem;
+  position: relative;
+  padding-bottom: 1rem;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, $primary-green 0%, $primary-orange 100%);
+    border-radius: 2px;
+  }
+}
+
+// Form
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .p-error {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #C84B31;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    font-weight: 500;
+
+    i {
+      font-size: 0.8rem;
+    }
+  }
+
+  ::ng-deep {
+    // Input styles
+    .p-inputtext,
+    .p-password input {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      font-size: 1rem;
+      border: 2px solid $border-color;
+      border-radius: 12px;
+      transition: all 0.3s;
+      color: $text-primary;
+      background: $primary-white !important;
+      
+      &:focus {
+        border-color: $primary-green;
+        background: $primary-white !important;
+        box-shadow: 0 0 0 4px rgba(107, 142, 35, 0.08);
+      }
+
+      &:hover {
+        background: $primary-white !important;
+        border-color: #C4B5A3;
+      }
+
+      &::placeholder {
+        color: #8B7355;
+        opacity: 0.7;
+      }
+
+      // Quitar autocompletado del navegador
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px $primary-white inset !important;
+        -webkit-text-fill-color: $text-primary !important;
+        border-color: $border-color;
+      }
+    }
+
+    // Password específico - 👈 CORREGIDO PARA QUE OCUPE TODO EL ANCHO
+    .p-password {
+      display: block !important;
+      width: 100% !important;
+      
+      .p-password-input {
+        width: 100% !important;
+      }
+
+      .p-inputtext {
+        width: 100% !important;
+        background: $primary-white !important;
+        padding-right: 3rem !important; // Espacio para el ícono del ojo
+      }
+
+      // Botón de toggle (ojo)
+      .p-password-toggle-icon {
+        color: $brown;
+      }
+    }
+
+    // Float label
+    .p-float-label {
+      display: block;
+      width: 100%;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: $brown-dark;
+        left: 1.1rem;
+      }
+
+      input:focus ~ label,
+      input.p-filled ~ label,
+      .p-inputwrapper-focus ~ label,
+      .p-inputwrapper-filled ~ label {
+        top: -0.5rem;
+        font-size: 0.85rem;
+        background: $primary-white;
+        padding: 0 0.5rem;
+        color: $primary-green;
+      }
+    }
+
+    // Button
+    .btn-primary.p-button {
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: $primary-orange;
+      border: none;
+      border-radius: 12px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(217, 116, 56, 0.25);
+      letter-spacing: 0.3px;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-3px);
+        background: #C76530;
+        box-shadow: 0 8px 20px rgba(217, 116, 56, 0.35);
+      }
+
+      &:active {
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: $border-color;
+      }
+    }
+
+    // Error message
+    .message-error.p-message {
+      border-radius: 10px;
+      border-left: 4px solid #C84B31;
+    }
+  }
+}
+
+// Links
+.forgot-password {
+  text-align: center;
+  margin-top: -0.5rem;
+
+  .link-forgot {
+    color: $primary-turquoise;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.2s;
+    font-weight: 500;
+
+    &:hover {
+      color: $primary-green;
+      transform: translateX(2px);
+    }
+
+    i {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.register-box {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: $primary-white;
+  border-radius: 20px;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 8px 24px rgba(44, 36, 22, 0.12);
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+  border: 1px solid rgba(224, 213, 199, 0.5);
+
+  span {
+    color: $brown-dark;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .link-register {
+    color: $primary-orange;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s;
+
+    &:hover {
+      color: $primary-green;
+      transform: translateX(4px);
+    }
+
+    i {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .login-card ::ng-deep .p-card-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .logo-brand {
+    margin-bottom: 2rem;
+
+    .logo-circle {
+      width: 75px;
+      height: 75px;
+
+      i {
+        font-size: 2.2rem;
+      }
+    }
+
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+
+  .card-title {
+    font-size: 1.4rem;
+  }
+}

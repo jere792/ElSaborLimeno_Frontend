@@ -1,0 +1,105 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    
+    <div class="logo-brand">
+      <div class="logo-circle">
+        <i class="pi pi-shopping-bag"></i>
+      </div>
+      <h1>El Sabor Limeño</h1>
+      <p class="tagline">Cocina Peruana · Lima</p>
+    </div>
+
+    <p-card class="login-card">
+      <ng-template pTemplate="content">
+        <h2 class="card-title">Iniciar Sesión</h2>
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+          
+          <div class="form-field">
+            <p-floatlabel>
+              <input 
+                pInputText 
+                id="email" 
+                formControlName="email"
+                [class.ng-invalid]="email?.invalid && email?.touched"
+                [class.ng-dirty]="email?.touched"
+              />
+              <label for="email">
+                <i class="pi pi-envelope"></i> Correo Electrónico
+              </label>
+            </p-floatlabel>
+            
+            @if (email?.invalid && email?.touched) {
+              <small class="p-error">
+                @if (email?.errors?.['required']) {
+                  <span><i class="pi pi-exclamation-circle"></i> El email es requerido</span>
+                }
+                @if (email?.errors?.['email']) {
+                  <span><i class="pi pi-exclamation-circle"></i> Ingresa un email válido</span>
+                }
+              </small>
+            }
+          </div>
+
+          <div class="form-field">
+            <p-floatlabel>
+              <p-password 
+                formControlName="password"
+                [toggleMask]="true"
+                [feedback]="false"
+                inputId="password"
+                [style]="{'width': '100%'}"
+                [inputStyle]="{'width': '100%'}"
+              />
+              <label for="password">
+                <i class="pi pi-lock"></i> Contraseña
+              </label>
+            </p-floatlabel>
+
+            @if (password?.invalid && password?.touched) {
+              <small class="p-error">
+                @if (password?.errors?.['required']) {
+                  <span><i class="pi pi-exclamation-circle"></i> La contraseña es requerida</span>
+                }
+                @if (password?.errors?.['minlength']) {
+                  <span><i class="pi pi-exclamation-circle"></i> Mínimo 6 caracteres</span>
+                }
+              </small>
+            }
+          </div>
+
+          @if (errorMessage) {
+            <p-message 
+              severity="error" 
+              [text]="errorMessage"
+              styleClass="w-full message-error"
+            />
+          }
+
+          <p-button 
+            type="submit"
+            label="Iniciar Sesión"
+            icon="pi pi-sign-in"
+            [loading]="loading"
+            [disabled]="loginForm.invalid"
+            styleClass="w-full btn-primary"
+          />
+
+          <div class="forgot-password">
+            <a routerLink="/auth/oblivion-password" class="link-forgot">
+              <i class="pi pi-question-circle"></i>
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+        </form>
+      </ng-template>
+    </p-card>
+
+    <div class="register-box">
+      <span>¿No tienes cuenta?</span>
+      <a routerLink="/auth/register" class="link-register">
+        <i class="pi pi-user-plus"></i> Regístrate aquí
+      </a>
+    </div>
+  </div>
+</div>

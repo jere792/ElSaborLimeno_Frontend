@@ -1,1 +1,295 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'primeflex/primeflex.css';
+@import "primeicons/primeicons.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Variables SCSS - Paleta "El Sabor Limeño"
+// Colores principales
+$primary-cream: #F5E6D3;          // Crema del fondo
+$primary-white: #FFFFFF;          // Blanco puro
+$primary-black: #2C2416;          // Negro cálido
+$primary-green: #6B8E23;          // Verde oliva
+$primary-green-light: #A8CD89;    // Verde claro/lima suave
+$primary-orange: #D97438;         // Naranja terracota
+$primary-turquoise: #4A90A4;      // Turquesa/azul agua
+
+// Colores secundarios
+$brown: #8B6F47;                  // Marrón del borde
+$brown-dark: #6B5439;             // Marrón oscuro
+$gold: #F4C430;                   // Dorado
+$coral: #E89C6F;                  // Coral suave
+$turquoise-light: #7CB3C8;        // Turquesa claro
+
+// Colores de texto
+$text-primary: #2C2416;           // Texto principal
+$text-secondary: #6B5439;         // Texto secundario
+$text-light: #8B7355;             // Texto claro
+$text-white: #FFFFFF;             // Texto blanco
+
+// Colores de estado
+$success: #6B8E23;                // Verde (éxito)
+$success-light: #A8CD89;          // Verde claro
+$warning: #F4C430;                // Dorado (advertencia)
+$error: #C84B31;                  // Rojo terracota (error)
+$info: #4A90A4;                   // Turquesa (info)
+
+// Fondos
+$bg-primary: #FFFFFF;             // Fondo blanco
+$bg-secondary: #F5E6D3;           // Fondo crema
+$bg-dark: #2C2416;                // Fondo oscuro
+$bg-light: #FAF6F0;               // Fondo muy claro
+
+// Bordes
+$border-color: #E0D5C7;           // Color de borde
+$border-light: #F0E8DC;           // Borde claro
+$border-dark: #C4B5A3;            // Borde oscuro
+
+// Sombras
+$shadow-sm: 0 2px 8px rgba(44, 36, 22, 0.08);
+$shadow-md: 0 4px 16px rgba(44, 36, 22, 0.12);
+$shadow-lg: 0 8px 32px rgba(44, 36, 22, 0.16);
+$shadow-xl: 0 12px 48px rgba(44, 36, 22, 0.20);
+
+// Body base
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: $text-primary;
+  background: $bg-primary;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Tipografía con colores
+.text-primary { 
+  color: #2C2416 !important; 
+}
+
+.text-secondary { 
+  color: #6B5439 !important; 
+}
+
+.text-light { 
+  color: #8B7355 !important; 
+}
+
+.text-white { 
+  color: #FFFFFF !important; 
+}
+
+.text-green { 
+  color: #6B8E23 !important; 
+}
+
+.text-green-light { 
+  color: #A8CD89 !important; 
+}
+
+.text-orange { 
+  color: #D97438 !important; 
+}
+
+.text-turquoise { 
+  color: #4A90A4 !important; 
+}
+
+.text-brown { 
+  color: #8B6F47 !important; 
+}
+
+.text-gold { 
+  color: #F4C430 !important; 
+}
+
+// Fondos con colores
+.bg-white { 
+  background: #FFFFFF !important; 
+}
+
+.bg-cream { 
+  background: #F5E6D3 !important; 
+}
+
+.bg-light { 
+  background: #FAF6F0 !important; 
+}
+
+.bg-black { 
+  background: #2C2416 !important; 
+}
+
+.bg-green { 
+  background: #6B8E23 !important; 
+}
+
+.bg-green-light { 
+  background: #A8CD89 !important; 
+}
+
+.bg-orange { 
+  background: #D97438 !important; 
+}
+
+.bg-turquoise { 
+  background: #4A90A4 !important; 
+}
+
+.bg-brown { 
+  background: #8B6F47 !important; 
+}
+
+.bg-brown-dark { 
+  background: #6B5439 !important; 
+}
+
+// Bordes con colores
+.border-cream { 
+  border-color: #E0D5C7 !important; 
+}
+
+.border-green { 
+  border-color: #6B8E23 !important; 
+}
+
+.border-orange { 
+  border-color: #D97438 !important; 
+}
+
+.border-turquoise { 
+  border-color: #4A90A4 !important; 
+}
+
+// Botones personalizados
+.btn-primary {
+  background: #D97438;
+  border: none;
+  color: #FFFFFF;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #C76530;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(217, 116, 56, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #E0D5C7;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.btn-secondary {
+  background: #6B8E23;
+  border: none;
+  color: #FFFFFF;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #5A7A1E;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 142, 35, 0.3);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #D97438;
+  color: #D97438;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #D97438;
+    color: #FFFFFF;
+  }
+}
+
+// Cards
+.card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(44, 36, 22, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(44, 36, 22, 0.16);
+    transform: translateY(-4px);
+  }
+}
+
+// Inputs
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #E0D5C7;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #2C2416;
+  background: #FFFFFF;
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #D97438;
+    box-shadow: 0 0 0 3px rgba(217, 116, 56, 0.1);
+  }
+
+  &::placeholder {
+    color: #8B7355;
+  }
+
+  &.error {
+    border-color: #C84B31;
+  }
+}
+
+// Links
+a {
+  color: #4A90A4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #D97438;
+  }
+}
+
+// Scrollbar personalizado
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5E6D3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B6F47;
+  border-radius: 5px;
+
+  &:hover {
+    background: #6B5439;
+  }
+}
